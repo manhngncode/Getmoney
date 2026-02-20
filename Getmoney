@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GetMoney - Tạp chí Tài chính & Làm giàu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --black: #1a1a1a;
+            --gray: #f9f9f9;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--gray); 
+            color: var(--black); 
+            margin: 0; 
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+
+        /* Header phong cách tạp chí cao cấp */
+        header { 
+            text-align: center; 
+            padding: 40px 0; 
+            border-bottom: 3px solid var(--black); 
+            background: #white;
+        }
+
+        header h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 70px; 
+            margin: 0; 
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        header span { color: var(--gold); }
+
+        /* Thanh điều hướng */
+        nav { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            padding: 15px 0; 
+            border-bottom: 1px solid #ddd;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        .nav-link { cursor: pointer; transition: 0.3s; }
+        .nav-link:hover { color: var(--gold); }
+
+        /* Bố cục trang chủ */
+        #home-page { display: grid; grid-template-columns: 1fr 300px; gap: 40px; margin-top: 30px; }
+
+        .featured-post { 
+            grid-column: 1 / -1; 
+            border-bottom: 2px solid var(--black);
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+
+        .post { margin-bottom: 40px; }
+        .post h2 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 28px; 
+            margin: 10px 0; 
+            cursor: pointer;
+        }
+        .post h2:hover { color: var(--gold); }
+        .post-meta { font-size: 12px; text-transform: uppercase; color: #888; letter-spacing: 1px; }
+        .post-content { color: #444; font-size: 17px; }
+
+        /* Sidebar */
+        aside h3 { border-bottom: 2px solid var(--gold); padding-bottom: 5px; font-size: 18px; }
+        .sidebar-item { font-size: 14px; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+
+        /* Trang soạn thảo */
+        #admin-panel { 
+            display: none; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 8px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+
+        input, textarea { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 20px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            font-size: 16px;
+        }
+
+        .btn-publish { 
+            background: var(--black); 
+            color: white; 
+            padding: 15px 40px; 
+            border: none; 
+            font-weight: bold; 
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-publish:hover { background: var(--gold); }
+
+        footer { text-align: center; padding: 50px; border-top: 1px solid #ddd; margin-top: 50px; font-size: 12px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>GET<span>MONEY</span></h1>
+        <p style="letter-spacing: 5px; font-size: 12px; font-weight: bold;">INVESTING | BUSINESS | LIFESTYLE</p>
+    </header>
+
+    <nav>
+        <span class="nav-link" onclick="showPage('home')">Trang Chủ</span>
+        <span class="nav-link" onclick="showPage('admin')">Viết Bài Tài Chính</span>
+    </nav>
+
+    <main id="home-page">
+        <div id="main-articles">
+            <div class="post featured-post">
+                <p class="post-meta">Tiêu điểm • 21/02/2026</p>
+                <h2>Làm thế nào để bắt đầu hành trình tự do tài chính từ con số 0?</h2>
+                <p class="post-content">Hành trình vạn dặm bắt đầu từ bước chân đầu tiên. Trong bài viết này, GetMoney sẽ hướng dẫn bạn cách quản lý dòng tiền và đầu tư thông minh...</p>
+            </div>
+            
+            <div id="post-list"></div>
+        </div>
+
+        <aside>
+            <h3>TỈ GIÁ & THỊ TRƯỜNG</h3>
+            <div class="sidebar-item"><b>BTC:</b> $95,000 <span style="color: green;">+2.4%</span></div>
+            <div class="sidebar-item"><b>VÀNG:</b> 80.5M <span style="color: red;">-0.5%</span></div>
+            <div class="sidebar-item"><b>QUY TẮC 50/30/20:</b> Cách chia thu nhập hiệu quả nhất cho người mới bắt đầu.</div>
+        </aside>
+    </main>
+
+    <section id="admin-panel">
+        <h2 style="font-family: 'Playfair Display', serif;">Soạn thảo bài viết chuyên sâu</h2>
+        <input type="text" id="post-title" placeholder="Tiêu đề bài viết (Ví dụ: 5 Cách đầu tư năm 2026)">
+        <textarea id="post-content" rows="15" placeholder="Dán nội dung từ Word vào đây... (Sử dụng Enter để ngắt dòng)"></textarea>
+        <button class="btn-publish" onclick="publishPost()">XUẤT BẢN LÊN GETMONEY</button>
+    </section>
+
+    <footer>
+        &copy; 2026 GETMONEY MAGAZINE. ALL RIGHTS RESERVED.
+    </footer>
+</div>
+
+<script>
+    // Khởi tạo và load dữ liệu
+    window.onload = function() {
+        loadSavedPosts();
+    };
+
+    function showPage(page) {
+        if(page === 'admin') {
+            document.getElementById('admin-panel').style.display = 'block';
+            document.getElementById('home-page').style.display = 'none';
+        } else {
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('home-page').style.display = 'grid';
+        }
+    }
+
+    function publishPost() {
+        const title = document.getElementById('post-title').value;
+        const content = document.getElementById('post-content').value;
+        const date = new Date().toLocaleDateString('vi-VN');
+
+        if(!title || !content) {
+            alert("Vui lòng nhập đầy đủ thông tin!");
+            return;
+        }
+
+        const newPost = {
+            title: title,
+            date: date,
+            content: content.replace(/\n/g, "<br>")
+        };
+
+        let posts = JSON.parse(localStorage.getItem('getMoneyPosts')) || [];
+        posts.unshift(newPost);
+        localStorage.setItem('getMoneyPosts', JSON.stringify(posts));
+
+        renderPosts(posts);
+        document.getElementById('post-title').value = "";
+        document.getElementById('post-content').value = "";
+        showPage('home');
+    }
+
+    function renderPosts(posts) {
+        const container = document.getElementById('post-list');
+        container.innerHTML = ""; 
+
+        posts.forEach(post => {
+            const postHTML = `
+                <div class="post">
+                    <p class="post-meta">BÀI VIẾT MỚI • ${post.date}</p>
+                    <h2>${post.title}</h2>
+                    <p class="post-content">${post.content}</p>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', postHTML);
+        });
+    }
+
+    function loadSavedPosts() {
+        const savedPosts = JSON.parse(localStorage.getItem('getMoneyPosts'));
+        if (savedPosts) renderPosts(savedPosts);
+    }
+</script>
+
+</body>
+</html>
